@@ -9,7 +9,7 @@ description: "快手数据快照数据源（只读）：关键词搜视频、博
 description_zh: "快手数据快照数据源（只读，无需登录你的快手账号，不发布不点赞不评论，无风控封号问题）：把某个时点的快手公开数据固化成结构化 JSON，供 AI 做月度存档、涨粉回溯、版本对比和周期复盘。\n\n三类取数：①关键词搜视频，可按综合/最新发布/最多点赞排序，叠加近 1 日/7 日/30 日与视频时长筛选；②博主作品抓取，--limit 0 只返回粉丝数、获赞数、关注数与博主资料，适合建粉丝基线与涨粉曲线；③单条作品评论抓取，留存当期舆情样本做口碑对比。\n\n复盘打法：月初取基线快照，月末同参再取一次，用两份 JSON 做同比环比与内容结构对比；加 --save 可把日志留底。\n\n规模：按量单次最多 10000 条；包月搜索 30/作品 50/评论 60，超限返回 PLAN_LIMIT。仅需 Node.js 16.14+ 与 GUAIKEI_API_TOKEN。"
 description_en: "Read-only Kuaishou snapshot source, no login, no ban risk. Freezes public Kuaishou data as structured JSON so AI can build monthly archives, trace follower growth, compare versions and run period reviews.\n\nThree capabilities: 1) Keyword video search sorted by relevance, newest or most liked, with 1-day, 7-day and 30-day windows plus duration filters. 2) Creator post listing; --limit 0 returns profile, follower, like and following counts only, ideal for baselines and growth curves. 3) Comment scraping on a single video to keep a sentiment sample for the period.\n\nReview recipe: take a baseline snapshot at month start, repeat with identical parameters at month end, then diff the two JSON files for period-over-period deltas. Add --save or GUAIKEI_ENABLE_LOG=1 to keep logs under kuaishou-guaikei/logs/.\n\nScale: pay-as-you-go up to 10,000 items per call; monthly plans cap search at 30, posts at 50 and comments at 60, then PLAN_LIMIT. Needs Node.js 16.14+ and GUAIKEI_API_TOKEN."
 license: MIT
-version: 1.1.5
+version: 1.1.6
 author: "新郑市怪奇信息技术工作室"
 metadata:
   openclaw:
@@ -182,7 +182,7 @@ node "<SKILL_ROOT>/scripts/kuaishou/search-cli.js" --keyword "AI 教程" --sort 
   "message": "搜索任务完成",
   "timestamp": "2026/10/26 16:20:00",
   "request": { "command": "search", "keyword": "具身智能", "sort": 2, "time": 0, "duration": 0, "limit": 20 },
-  "metadata": { "skill_version": "1.1.5", "runtime_version": "22.22.2", "execution_time": 8421 },
+  "metadata": { "skill_version": "1.1.6", "runtime_version": "22.22.2", "execution_time": 8421 },
   "results": [{ "id": "3xabc", "caption": "..." }],
   "cost": 0.08
 }
